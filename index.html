@@ -59,6 +59,24 @@ img{max-width:100%}
 .site-logo{font-size:15px;font-weight:900;color:var(--navy);letter-spacing:.05em}
 .site-logo span{color:var(--sky)}
 .header-cta{background:var(--sky);color:var(--white);font-size:12px;font-weight:800;padding:9px 16px;border-radius:999px;display:flex;align-items:center;gap:6px;white-space:nowrap;box-shadow:0 8px 18px rgba(37,99,235,.22)}
+/* ── ハンバーガーメニュー ── */
+.header-actions{display:flex;align-items:center;gap:8px}
+.nav-toggle{width:42px;height:42px;flex-shrink:0;background:var(--white);border:1.5px solid var(--border);border-radius:10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0}
+.nav-toggle span{display:block;width:20px;height:2px;border-radius:2px;background:var(--navy);transition:transform .2s,opacity .2s}
+.nav-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-toggle.open span:nth-child(2){opacity:0}
+.nav-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.site-nav{position:absolute;top:100%;left:0;right:0;background:rgba(255,255,255,.98);border-bottom:1px solid var(--border);box-shadow:0 18px 30px rgba(23,50,68,.12);z-index:99}
+.site-nav[hidden]{display:none}
+.site-nav-inner{max-width:900px;margin:0 auto;padding:6px 10px 12px;max-height:calc(100vh - 56px);overflow-y:auto}
+.site-nav a{display:flex;justify-content:space-between;align-items:center;padding:13px 12px;font-size:14.5px;font-weight:500;color:var(--navy);border-bottom:1px solid #EAF6FA}
+.site-nav a:last-child{border-bottom:none}
+.site-nav a::after{content:'›';color:var(--sky-dark);font-weight:700;font-size:17px;line-height:1}
+.site-nav a.nav-link-price{color:var(--sky-deep);font-weight:700}
+/* ── 詳しい料金表ボタン ── */
+.btn-price-detail{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--sky-deep);color:var(--white);font-size:15px;font-weight:700;padding:15px 38px;border-radius:999px;box-shadow:0 10px 24px rgba(4,126,166,.30);transition:all .2s;max-width:100%}
+.btn-price-detail:hover{background:var(--sky-dark);transform:translateY(-2px)}
+.btn-price-detail-wrap{text-align:center;margin-top:28px}
 
 /* ── HERO ── */
 .hero{background:radial-gradient(circle at 50% 0%,rgba(96,165,250,.35),transparent 42%),linear-gradient(160deg,#0F172A 0%,#1D4ED8 100%);padding:56px 0 48px;text-align:center;position:relative;overflow:hidden}
@@ -2300,11 +2318,29 @@ body{word-break:auto-phrase}
 <header class="site-header">
   <div class="site-header-inner">
     <div class="site-logo">Studio <span>S</span></div>
+    <div class="header-actions">
     <a href="https://www.instagram.com/hitoshi_editor/" target="_blank" class="header-cta" rel="noopener noreferrer">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c2.717 0 3.056.01 4.122.06 1.065.05 1.79.217 2.428.465.66.254 1.217.598 1.772 1.153a4.908 4.908 0 0 1 1.153 1.772c.247.637.415 1.363.465 2.428.047 1.066.06 1.405.06 4.122 0 2.717-.01 3.056-.06 4.122-.05 1.065-.218 1.79-.465 2.428a4.883 4.883 0 0 1-1.153 1.772 4.915 4.915 0 0 1-1.772 1.153c-.637.247-1.363.415-2.428.465-1.066.047-1.405.06-4.122.06-2.717 0-3.056-.01-4.122-.06-1.065-.05-1.79-.218-2.428-.465a4.89 4.89 0 0 1-1.772-1.153 4.904 4.904 0 0 1-1.153-1.772c-.248-.637-.415-1.363-.465-2.428C2.013 15.056 2 14.717 2 12c0-2.717.01-3.056.06-4.122.05-1.065.217-1.79.465-2.428a4.88 4.88 0 0 1 1.153-1.772A4.897 4.897 0 0 1 5.45 2.525c.638-.248 1.362-.415 2.428-.465C8.944 2.013 9.283 2 12 2zm0 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm6.406-11.845a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 0 0 0-2.5z"/></svg>
       DMで相談する
     </a>
+    <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="メニューを開く"><span></span><span></span><span></span></button>
+    </div>
   </div>
+  <nav class="site-nav" id="siteNav" hidden aria-label="サイトメニュー">
+    <div class="site-nav-inner">
+      <a href="#audience-section">こんな方へ</a>
+      <a href="#portfolio-section">制作実績</a>
+      <a href="#values-section">編集の方法</a>
+      <a href="#profile-section">プロフィール</a>
+      <a href="#voice-section">お客様の声</a>
+      <a href="#price-section">料金</a>
+      <a href="/price/" class="nav-link-price">料金表</a>
+      <a href="#scope-section">含まれること</a>
+      <a href="#flow-section">進め方</a>
+      <a href="#faq-section">FAQ</a>
+      <a href="#contact-section">お問い合わせ</a>
+    </div>
+  </nav>
 </header>
 
 <!-- HERO -->
@@ -2796,6 +2832,10 @@ body{word-break:auto-phrase}
       </div>
     </div>
 
+    <div class="btn-price-detail-wrap">
+      <a class="btn-price-detail" href="/price/">詳しい料金表はこちら →</a>
+    </div>
+
     <!-- シミュレーター -->
     <div style="margin-top:32px" id="simulator-section">
       <p style="font-size:13px;font-weight:700;color:var(--navy);margin-bottom:12px">自分の場合いくら？シミュレーションで確認</p>
@@ -2946,7 +2986,7 @@ body{word-break:auto-phrase}
     </div>
 
     <div style="text-align:center;margin-top:30px">
-      <a href="/price/" style="display:inline-block;padding:12px 28px;border:2px solid var(--sky-deep);border-radius:999px;color:var(--sky-deep);font-weight:700;font-size:14px;background:var(--white)">詳しい料金表はこちら →</a>
+      <a class="btn-price-detail" href="/price/">詳しい料金表はこちら →</a>
     </div>
   </div>
 </section>
@@ -4068,6 +4108,35 @@ document.getElementById('copyBtn').addEventListener('click',function(){
     video.addEventListener('play', function(){
       if(!video.dataset.hlsInit) initHlsPlayer(video);
     });
+  });
+})();
+</script>
+
+<script>
+(function(){
+  'use strict';
+  // ハンバーガーメニュー開閉
+  var btn = document.getElementById('navToggle');
+  var nav = document.getElementById('siteNav');
+  if(!btn || !nav) return;
+  function setOpen(open){
+    nav.hidden = !open;
+    btn.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+  }
+  btn.addEventListener('click', function(e){
+    e.stopPropagation();
+    setOpen(nav.hidden);
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.closest('a')) setOpen(false);
+  });
+  document.addEventListener('click', function(e){
+    if(!nav.hidden && !nav.contains(e.target)) setOpen(false);
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && !nav.hidden) setOpen(false);
   });
 })();
 </script>
