@@ -2635,6 +2635,7 @@ body{word-break:auto-phrase}
     <p class="eyebrow">料金プラン</p>
     <h2 class="sec-title">提供サービスと料金</h2>
     <p class="sec-lead">ショート動画は2プラン、YouTubeは動画ジャンルに合わせた2タイプから選べます。</p>
+    <p style="font-size:13px;color:var(--ink-mid);margin:-4px 0 18px">※ 表示価格はすべて税込です</p>
 
     <input class="price-radio" type="radio" name="price-tabs" id="price-radio-reel" checked>
     <input class="price-radio" type="radio" name="price-tabs" id="price-radio-youtube">
@@ -2669,18 +2670,18 @@ body{word-break:auto-phrase}
           <div class="price-tier-list">
             <div class="price-tier-row">
               <span class="price-tier-label">5本セット</span>
-              <span class="price-tier-unit">1本 ¥7,000</span>
-              <strong class="price-tier-total">¥35,000</strong>
+              <span class="price-tier-unit">1本 ¥7,500</span>
+              <strong class="price-tier-total">¥37,500</strong>
             </div>
             <div class="price-tier-row recommended">
               <span class="price-tier-label">10本セット</span>
-              <span class="price-tier-unit">1本 ¥6,000</span>
-              <strong class="price-tier-total">¥60,000</strong>
+              <span class="price-tier-unit">1本 ¥7,000</span>
+              <strong class="price-tier-total">¥70,000</strong>
             </div>
             <div class="price-tier-row">
               <span class="price-tier-label">15本セット</span>
-              <span class="price-tier-unit">1本 ¥5,000</span>
-              <strong class="price-tier-total">¥75,000</strong>
+              <span class="price-tier-unit">1本 ¥6,500</span>
+              <strong class="price-tier-total">¥97,500</strong>
             </div>
           </div>
 
@@ -2725,7 +2726,7 @@ body{word-break:auto-phrase}
       <div class="price-rule-box compact-rule-box">
         <p>ショート動画の補足</p>
         <ul>
-          <li>表示料金は60秒まで。60秒超は＋¥2,000／本</li>
+          <li>表示料金は完成尺90秒まで。90秒超は超過分30秒ごとに＋¥1,000／本（端数は切り上げ）</li>
           <li>セット価格は同一アカウント・共通フォーマットでのご依頼に適用します</li>
           <li>素材探し・画像制作・図解が必要な場合は別途お見積もりします</li>
         </ul>
@@ -2756,7 +2757,7 @@ body{word-break:auto-phrase}
 
           <div class="price-plan-meta">
             <span>10分超</span>
-            <strong>5分ごとに＋¥6,000</strong>
+            <strong>1分ごとに＋¥1,200</strong>
           </div>
 
           <p class="price-plan-detail">カット、基本テロップ、BGM、簡単なSE、音量調整に対応します。</p>
@@ -2777,7 +2778,7 @@ body{word-break:auto-phrase}
 
           <div class="price-plan-meta">
             <span>10分超</span>
-            <strong>5分ごとに＋¥8,000</strong>
+            <strong>1分ごとに＋¥1,600</strong>
           </div>
 
           <p class="price-plan-detail">フルテロップ、画像、図解、エフェクト、SEなどを用いて見やすく仕上げます。</p>
@@ -2872,8 +2873,10 @@ body{word-break:auto-phrase}
 
               <div id="sim-clean-reel-duration" hidden="">
                 <div class="sim-clean-btn-grid" data-group="reelDuration">
-                  <button type="button" class="sim-clean-btn active" data-reel-duration="r60">〜60秒</button>
-                  <button type="button" class="sim-clean-btn" data-reel-duration="r90">〜90秒（+¥2,000）</button>
+                  <button type="button" class="sim-clean-btn active" data-reel-duration="r90">〜90秒</button>
+                  <button type="button" class="sim-clean-btn" data-reel-duration="r120">91〜120秒（+¥1,000）</button>
+                  <button type="button" class="sim-clean-btn" data-reel-duration="r150">121〜150秒（+¥2,000）</button>
+                  <button type="button" class="sim-clean-btn" data-reel-duration="r180">151〜180秒（+¥3,000）</button>
                 </div>
               </div>
               <button type="button" class="sim-clean-next" data-next-step="3">依頼本数を選ぶ →</button>
@@ -2940,6 +2943,10 @@ body{word-break:auto-phrase}
           <p class="sim-dm-micro">金額だけ聞いてみる、でも大丈夫です。そのまま送っていただければ、こちらから返信します。</p>
         </div>
       </div>
+    </div>
+
+    <div style="text-align:center;margin-top:30px">
+      <a href="/price/" style="display:inline-block;padding:12px 28px;border:2px solid var(--sky-deep);border-radius:999px;color:var(--sky-deep);font-weight:700;font-size:14px;background:var(--white)">詳しい料金表はこちら →</a>
     </div>
   </div>
 </section>
@@ -3241,7 +3248,7 @@ function toggleFaq(el) {
   var state = {
     type:'youtube_standard',
     ytMinutes:10,
-    reelDuration:'r60',
+    reelDuration:'r90',
     qty:1
   };
 
@@ -3273,8 +3280,8 @@ function toggleFaq(el) {
     return state.type === 'youtube_production' ? 20000 : 15000;
   }
 
-  function youtubeStepPrice(){
-    return state.type === 'youtube_production' ? 8000 : 6000;
+  function youtubeMinutePrice(){
+    return state.type === 'youtube_production' ? 1600 : 1200;
   }
 
   function youtubeUnitPrice(){
@@ -3283,8 +3290,8 @@ function toggleFaq(el) {
 
     if(minutes <= 10) return base;
 
-    var steps = Math.ceil((minutes - 10) / 5);
-    return base + steps * youtubeStepPrice();
+    var extraMinutes = Math.ceil(minutes - 10);
+    return base + extraMinutes * youtubeMinutePrice();
   }
 
   function shortPlan(){
@@ -3302,9 +3309,9 @@ function toggleFaq(el) {
     return {
       single:8000,
       packs:[
-        {qty:15,price:75000,label:'15本セット'},
-        {qty:10,price:60000,label:'10本セット'},
-        {qty:5,price:35000,label:'5本セット'}
+        {qty:15,price:97500,label:'15本セット'},
+        {qty:10,price:70000,label:'10本セット'},
+        {qty:5,price:37500,label:'5本セット'}
       ]
     };
   }
@@ -3372,7 +3379,12 @@ function toggleFaq(el) {
 
   function durationLabel(){
     if(isYoutube()) return state.ytMinutes + '分';
-    return state.reelDuration === 'r90' ? '〜90秒' : '〜60秒';
+    return {
+      r90:'〜90秒',
+      r120:'91〜120秒',
+      r150:'121〜150秒',
+      r180:'151〜180秒'
+    }[state.reelDuration] || '〜90秒';
   }
 
   function setActive(group,active){
@@ -3558,13 +3570,18 @@ function toggleFaq(el) {
         '<strong>' + typeLabel(state.type) + ' ' + durationLabel() +
         '</strong><br>' + setDescription;
 
-      if(state.reelDuration === 'r90'){
-        var durationExtra = 2000 * state.qty;
+      var reelSeconds = {
+        r90:90, r120:120, r150:150, r180:180
+      }[state.reelDuration] || 90;
+      var durationUnit = Math.max(0, Math.ceil((reelSeconds - 90) / 30)) * 1000;
+
+      if(durationUnit > 0){
+        var durationExtra = durationUnit * state.qty;
         base += durationExtra;
 
         breakdown +=
-          '<br>60秒超追加　+' + yen(durationExtra) +
-          '（' + yen(2000) + ' × ' + state.qty + '本）';
+          '<br>尺追加（90秒超分）　+' + yen(durationExtra) +
+          '（' + yen(durationUnit) + ' × ' + state.qty + '本）';
       }
 
       if(savings > 0){
