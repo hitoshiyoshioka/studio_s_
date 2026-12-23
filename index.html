@@ -2363,10 +2363,8 @@ body{word-break:auto-phrase}
 .sim-clean-step-title{min-width:72px}
 @media(max-width:760px){.sim-clean-step-summary{max-width:136px}}
 @media(max-width:600px){.acc-summary{max-width:136px}}
-/* works: smaller vertical (reel) players + explicit fullscreen button */
+/* works: smaller vertical (reel) players; fullscreen via native controls */
 .work-video--vertical{width:min(58%,232px);max-height:416px}
-.work-fullscreen-btn{display:block;margin:8px auto 0;padding:8px 16px;background:none;border:1px solid var(--border);border-radius:8px;color:var(--sky-deep);font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
-.work-fullscreen-btn:hover{background:var(--sky-pale)}
 </style>
 </head>
 <body id="top">
@@ -4204,32 +4202,6 @@ document.getElementById('copyBtn').addEventListener('click',function(){
 })();
 </script>
 
-<script>
-(function(){
-  'use strict';
-  // 各実績動画に「全画面で再生」ボタンを付ける（iPhoneはwebkitEnterFullscreen）
-  document.querySelectorAll('video.work-video').forEach(function(video){
-    var btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'work-fullscreen-btn';
-    btn.textContent = '全画面で再生';
-    btn.setAttribute('aria-label', (video.getAttribute('aria-label') || '動画') + 'を全画面で再生');
-    video.insertAdjacentElement('afterend', btn);
-    btn.addEventListener('click', function(){
-      var goFullscreen = function(){
-        try{
-          if(video.requestFullscreen){ video.requestFullscreen(); }
-          else if(video.webkitEnterFullscreen){ video.webkitEnterFullscreen(); }
-          else if(video.webkitRequestFullscreen){ video.webkitRequestFullscreen(); }
-        }catch(e){}
-      };
-      var p = video.play();
-      if(p && p.then){ p.then(goFullscreen).catch(goFullscreen); }
-      else { goFullscreen(); }
-    });
-  });
-})();
-</script>
 <script>document.getElementById('copyrightYear').textContent=new Date().getFullYear();</script>
 </body>
 </html>
