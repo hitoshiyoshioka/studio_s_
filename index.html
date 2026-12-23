@@ -2312,6 +2312,52 @@ body{word-break:auto-phrase}
   #voice-section .voice-card--wide{grid-column:1 / -1}
 }
 
+
+/* ── v8 anti-AI-slop audit fixes (2026-12-23) ── */
+/* 7. header: opaque, no see-through; header CTA ghosted to reduce competition */
+.site-header{background:#FFFFFF;backdrop-filter:none;-webkit-backdrop-filter:none}
+.header-cta{background:#FFFFFF;color:var(--navy);border:1.5px solid var(--border);box-shadow:none}
+.header-cta:hover{background:var(--sky-pale);color:var(--navy)}
+/* 1. hero contrast (actual hero bg is white→pale cyan): AA on light ground */
+.hero-sub{color:#2F4E60}
+.hero-note{color:#3E5E70;font-size:12px}
+.hero h1 em{color:#075E78!important;background:linear-gradient(transparent 64%,#CDEEF7 64%);text-decoration:underline;text-decoration-color:var(--sky);text-decoration-thickness:3px;text-underline-offset:.16em;padding:0 2px}
+/* 3. CTA hierarchy: hero secondary demoted */
+.hero .btn-secondary{background:transparent;border:1.5px solid #9ADCF2;box-shadow:none;color:var(--navy);width:auto;max-width:280px;padding:10px 20px}
+.hero .btn-secondary:hover{background:var(--sky-pale)}
+.portfolio-simple-cta .btn-secondary{background:transparent;border:none;box-shadow:none;color:var(--sky-deep);text-decoration:underline;text-decoration-color:rgba(4,126,166,.35);text-underline-offset:3px;width:auto;padding:8px 12px}
+.final-cta-btns{gap:8px}
+.final-cta .btn-primary{order:-1;width:100%;max-width:340px;background:#FFFFFF;color:#075E78;box-shadow:0 10px 24px rgba(8,36,54,.22)}
+.final-cta .btn-secondary{background:transparent;border:none;box-shadow:none;color:#EAF9FE;width:auto;max-width:none;padding:8px 12px;font-size:13px;text-decoration:underline;text-decoration-color:rgba(234,249,254,.55);text-underline-offset:4px}
+.final-cta .btn-secondary:hover{background:transparent;color:#FFFFFF;text-decoration-color:#FFFFFF}
+/* 4. eyebrow pills -> plain small labels with a rule */
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:none;border:none;box-shadow:none;border-radius:0;padding:0;color:var(--sky-deep);font-size:11px;letter-spacing:.12em;text-transform:none;margin-bottom:10px}
+.eyebrow::before{content:'';width:24px;height:1px;background:var(--sky);flex:0 0 auto}
+.hero-eyebrow{background:none;border:none;box-shadow:none;border-radius:0;padding:0;color:var(--sky-deep)}
+.numbers-eyebrow{display:flex;align-items:center;justify-content:center;gap:12px;letter-spacing:.08em;color:var(--ink-mid);font-size:11px}
+.numbers-eyebrow::before,.numbers-eyebrow::after{content:'';width:24px;height:1px;background:var(--border)}
+.method-step{display:flex;align-items:center;gap:10px}
+.method-step b{font-size:13px;color:var(--sky-dark);margin-right:0}
+.method-step::after{content:'';flex:1;height:1px;background:var(--border)}
+/* 5. audience cards: smaller illustration, wider text */
+.audience-media{flex-basis:88px;width:88px}
+.audience-media img{width:88px;height:88px}
+.audience-role{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.audience-role span{margin-left:0}
+@media(max-width:600px){
+  .audience-media{flex-basis:56px;width:56px}
+  .audience-media img{width:56px;height:56px;border-radius:8px}
+  .audience-card{gap:12px}
+}
+@media(min-width:720px){
+  .audience-media{flex-basis:96px;width:96px}
+  .audience-media img{width:96px;height:96px}
+}
+/* 7. simulator summary: wrap instead of ellipsis */
+.sim-clean-step-summary,.acc-summary{white-space:normal;overflow:visible;text-overflow:clip;max-width:168px;line-height:1.5;text-align:right}
+.sim-clean-step-title{min-width:72px}
+@media(max-width:760px){.sim-clean-step-summary{max-width:136px}}
+@media(max-width:600px){.acc-summary{max-width:136px}}
 </style>
 </head>
 <body id="top">
@@ -2350,11 +2396,11 @@ body{word-break:auto-phrase}
     <div class="hero-eyebrow">講師・コーチ・コンサル・経営者として発信する方へ</div>
     <p class="concept-line"><span class="keep">「あなただから」で</span><span class="keep">選ばれる発信を。</span></p>
     <h1><span class="keep">講師・コーチの</span><br><span class="keep">“あなたらしさ”を</span><br><span class="keep"><em>引き出す</em>動画編集</span></h1>
-    <p class="hero-sub"><span class="keep">編集は、あなたらしさを</span><span class="keep">消す作業じゃありません。</span><br><span class="keep">あなたの中にあるらしさを</span><span class="keep">引き出して、</span><br><span class="keep">届く形にする手伝いです。</span><br><span class="keep">うまく見せるより、</span><span class="keep">「この人から学びたい」が</span><span class="keep">伝わる編集を。</span></p>
+    <p class="hero-sub"><span class="keep">編集は、話し方や笑い方まで</span><span class="keep">整えすぎる作業じゃありません。</span><br><span class="keep">素材の中にある言い回しや間を残して、</span><br><span class="keep">届く形にする手伝いです。</span><br><span class="keep">うまく見せるより、</span><span class="keep">「この人から学びたい」が</span><span class="keep">伝わる編集を。</span></p>
     <div class="hero-benefits">
       <div class="hero-benefit-item">
         <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="8" stroke="rgba(147,197,253,.6)" stroke-width="1.2"/><polyline points="5,9 7.5,11.5 13,6" stroke="#93c5fd" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span>あなたらしい言い回しや笑いを引き出します</span>
+        <span>言い回しや笑いが残る編集にします</span>
       </div>
       <div class="hero-benefit-item">
         <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="8" stroke="rgba(147,197,253,.6)" stroke-width="1.2"/><polyline points="5,9 7.5,11.5 13,6" stroke="#93c5fd" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -2382,7 +2428,7 @@ body{word-break:auto-phrase}
 <!-- NUMBERS BAND -->
 <section class="numbers-band" aria-label="実績の数字">
   <div class="wrap">
-    <p class="numbers-eyebrow">BY THE NUMBERS — 数字で見る STUDIO S</p>
+    <p class="numbers-eyebrow">数字で見る Studio S</p>
     <div class="numbers-grid">
       <div class="numbers-item"><span class="numbers-num">300<em>本以上</em></span><span class="numbers-label">累計制作実績</span></div>
       <div class="numbers-item"><span class="numbers-num">80<em>%</em></span><span class="numbers-label">継続してご依頼の<br>お客様の割合（8割）</span></div>
@@ -2403,14 +2449,14 @@ body{word-break:auto-phrase}
         <div class="audience-media"><img src="assets/audience-lecturer.webp" alt="マイクを持って受講生の前で話す講師のイラスト" width="1600" height="1600" loading="lazy" decoding="async"></div>
         <div class="audience-text">
           <p class="audience-role">講師の方<span>講座・セミナー</span></p>
-          <p class="audience-pain"><strong>整えすぎると、普段の授業の空気感まで消えてしまう。</strong>受講生に「いつもの先生だ」と感じてもらえるよう、あなたらしい空気感を引き出して届けます。</p>
+          <p class="audience-pain"><strong>整えすぎると、普段の授業の空気感まで消えてしまう。</strong>受講生に「いつもの先生だ」と感じてもらえるよう、普段の空気感のまま届けます。</p>
         </div>
       </article>
       <article class="audience-card">
         <div class="audience-media"><img src="assets/audience-coach.webp" alt="吹き出しを交わしながら向かい合って対話するコーチとクライアントのイラスト" width="1600" height="1600" loading="lazy" decoding="async"></div>
         <div class="audience-text">
           <p class="audience-role">コーチの方<span>セッション・対談</span></p>
-          <p class="audience-pain"><strong>人柄と熱量が、テロップで平らになって伝わらない。</strong>笑いながら言い直すような「あなたらしさ」こそ、人柄が伝わる材料として引き出します。</p>
+          <p class="audience-pain"><strong>人柄と熱量が、テロップで平らになって伝わらない。</strong>笑いながら言い直す場面こそ、人柄が伝わる材料として残します。</p>
         </div>
       </article>
       <article class="audience-card">
@@ -2436,12 +2482,12 @@ body{word-break:auto-phrase}
   <div class="wrap">
     <p class="eyebrow">制作実績</p>
     <h2 class="sec-title"><span class="keep">これまで作ってきた</span><span class="keep">動画です</span></h2>
-    <p class="sec-lead"><span class="keep">実際にご依頼いただいて</span><span class="keep">作った動画です。</span><span class="keep">どんな編集をしているかは、</span><span class="keep">見てもらうのが一番早いと</span><span class="keep">思っています。</span><span class="keep">気になる形式を開くと、</span><span class="keep">タップでそのまま再生できます。</span></p>
+    <p class="sec-lead"><span class="keep">実際にご依頼いただいて</span><span class="keep">作った動画です。</span><span class="keep">どんな編集をしているかは、</span><span class="keep">見てもらうのが一番早いと</span><span class="keep">思っています。</span><span class="keep">動画をタップすると、</span><span class="keep">そのまま再生できます。</span></p>
 
     <noscript><style>.works-group-panel[hidden]{display:block !important}</style></noscript>
     <div class="works-group">
-      <h3 class="works-group-heading"><button type="button" class="works-group-toggle" id="works-toggle-youtube" aria-expanded="false" aria-controls="works-panel-youtube"><span class="works-group-title">YouTube動画</span><span class="works-group-count">2件</span><span class="works-group-line" aria-hidden="true"></span><span class="works-group-state">開く</span><span class="works-group-icon" aria-hidden="true"></span></button></h3>
-      <div class="works-group-panel" id="works-panel-youtube" role="region" aria-labelledby="works-toggle-youtube" hidden>
+      <h3 class="works-group-heading"><button type="button" class="works-group-toggle" id="works-toggle-youtube" aria-expanded="true" aria-controls="works-panel-youtube"><span class="works-group-title">YouTube動画</span><span class="works-group-count">2件</span><span class="works-group-line" aria-hidden="true"></span><span class="works-group-state">閉じる</span><span class="works-group-icon" aria-hidden="true"></span></button></h3>
+      <div class="works-group-panel" id="works-panel-youtube" role="region" aria-labelledby="works-toggle-youtube">
       <div class="works-grid">
 
       <article class="work-card">
@@ -2473,8 +2519,8 @@ body{word-break:auto-phrase}
     </div>
 
     <div class="works-group">
-      <h3 class="works-group-heading"><button type="button" class="works-group-toggle" id="works-toggle-reel" aria-expanded="false" aria-controls="works-panel-reel"><span class="works-group-title">リール動画</span><span class="works-group-count">2件</span><span class="works-group-line" aria-hidden="true"></span><span class="works-group-state">開く</span><span class="works-group-icon" aria-hidden="true"></span></button></h3>
-      <div class="works-group-panel" id="works-panel-reel" role="region" aria-labelledby="works-toggle-reel" hidden>
+      <h3 class="works-group-heading"><button type="button" class="works-group-toggle" id="works-toggle-reel" aria-expanded="true" aria-controls="works-panel-reel"><span class="works-group-title">リール動画</span><span class="works-group-count">2件</span><span class="works-group-line" aria-hidden="true"></span><span class="works-group-state">閉じる</span><span class="works-group-icon" aria-hidden="true"></span></button></h3>
+      <div class="works-group-panel" id="works-panel-reel" role="region" aria-labelledby="works-toggle-reel">
       <div class="works-grid">
 
       <article class="work-card">
@@ -2506,8 +2552,8 @@ body{word-break:auto-phrase}
     </div>
 
     <div class="works-group">
-      <h3 class="works-group-heading"><button type="button" class="works-group-toggle" id="works-toggle-launch" aria-expanded="false" aria-controls="works-panel-launch"><span class="works-group-title">ローンチ・サムネイル</span><span class="works-group-count">2件</span><span class="works-group-line" aria-hidden="true"></span><span class="works-group-state">開く</span><span class="works-group-icon" aria-hidden="true"></span></button></h3>
-      <div class="works-group-panel" id="works-panel-launch" role="region" aria-labelledby="works-toggle-launch" hidden>
+      <h3 class="works-group-heading"><button type="button" class="works-group-toggle" id="works-toggle-launch" aria-expanded="true" aria-controls="works-panel-launch"><span class="works-group-title">ローンチ・サムネイル</span><span class="works-group-count">2件</span><span class="works-group-line" aria-hidden="true"></span><span class="works-group-state">閉じる</span><span class="works-group-icon" aria-hidden="true"></span></button></h3>
+      <div class="works-group-panel" id="works-panel-launch" role="region" aria-labelledby="works-toggle-launch">
       <div class="works-grid">
 
       <article class="work-card">
@@ -2554,17 +2600,17 @@ body{word-break:auto-phrase}
   <div class="wrap">
     <p class="eyebrow">編集の方法</p>
     <h2 class="sec-title"><span class="keep">「あなたらしさ」を</span><span class="keep">引き出す</span><br class="pc-only"><span class="keep">3ステップ</span></h2>
-    <p class="sec-lead">私が編集でやっているのは、あなたらしさを消すことじゃありません。素材の中にあるらしさを見つけて引き出し、届く形にして、発信として続けていく。その流れを3つに分けました。判断基準はひとつだけ、上手さより人柄が伝わるかどうかです。</p>
+    <p class="sec-lead">私が編集でやっているのは、話し方を別人に変えることじゃありません。素材の中にある言い回し・笑い・間を見つけて、届く形にして、発信として続けていく。その流れを3つに分けました。判断基準はひとつだけ、上手さより人柄が伝わるかどうかです。</p>
     <div class="method-grid">
       <article class="method-card">
         <p class="method-step"><b>01</b></p>
         <h3 class="method-title">見つけて、引き出す</h3>
-        <p class="method-desc">素材を最初から最後まで見て、あなたらしい言い回し、笑い、熱量が出ている場所を先に拾い、表に出します。本人が気づいていないクセや魅力も、らしさの材料です。台本や構成の段階から相談いただければ、撮る前から「あなたらしさ」の種を見つけられます。</p>
+        <p class="method-desc">素材を最初から最後まで見て、あなたらしい言い回し、笑い、熱量が出ている場所を先に拾い、表に出します。本人が気づいていないクセや魅力も、らしさの材料です。台本や構成の段階から相談いただければ、撮る前から残したい言い回しや空気感の種を見つけられます。</p>
       </article>
       <article class="method-card">
         <p class="method-step"><b>02</b></p>
         <h3 class="method-title">届く形に整える</h3>
-        <p class="method-desc">引き出したらしさが伝わるよう、テロップと流れを整えます。ここで大事にしているのは、噛んだところ＝全部カット、にしないこと。単なる読み間違いや長い沈黙は切り、笑いながら言い直すところや、あなたらしい間は残します。視聴者を置いていかない形に仕上げます。</p>
+        <p class="method-desc">残した言い回しや間が伝わるよう、テロップと流れを整えます。ここで大事にしているのは、噛んだところ＝全部カット、にしないこと。単なる読み間違いや長い沈黙は切り、笑いながら言い直すところや、その人らしい間は残します。視聴者を置いていかない形に仕上げます。</p>
       </article>
       <article class="method-card">
         <p class="method-step"><b>03</b></p>
@@ -2585,7 +2631,7 @@ body{word-break:auto-phrase}
       <div class="profile-body">
         <h3>吉岡 ひとし</h3>
         <p class="profile-role"><span class="keep">STUDIO S ／ 動画編集者</span><span class="keep">（岡山拠点・フリーランス）</span></p>
-        <p>リール・YouTube編集を中心に、累計300本以上を制作。講師・コーチの方の対談・解説動画を多く担当し、「あなたらしさを引き出すこと」をいちばん大切にしています。「あなただから」で選ばれる発信を——それが Studio S の目指す形です。</p>
+        <p>リール・YouTube編集を中心に、累計300本以上を制作。講師・コーチの方の対談・解説動画を多く担当し、「その人の言い回しや空気感を残すこと」をいちばん大切にしています。それが Studio S の目指す形です。</p>
         <p>Threads / Instagram（@hitoshi_editor）では、編集の判断基準を日々発信中。どんな考えで編集しているかは、投稿がそのまま自己紹介です。</p>
         <div class="solo-proof">
           <strong>あなたらしさは、作るものじゃなくて、すでにあるもの。</strong>
@@ -3179,7 +3225,6 @@ body{word-break:auto-phrase}
     <div class="cta-row">
       <a class="btn-primary" href="https://www.instagram.com/hitoshi_editor/" target="_blank" rel="noopener noreferrer">まずはDMで相談してみる</a>
     </div>
-    <p class="cta-microcopy">相談だけでもOKです ／ 見積もりだけ聞いてみる、でも大丈夫です ／ 強引な営業はしません</p>
   </div>
 </section>
 
@@ -3203,7 +3248,7 @@ body{word-break:auto-phrase}
         日程を予約して相談する
       </a>
     </div>
-    <p style="font-size:11.5px;color:rgba(255,255,255,.85);margin-top:14px;line-height:1.7">相談だけでもOKです。見積もりだけ聞いてみる、でも大丈夫です。<br>強引な営業はしません。</p>
+    <p style="font-size:11.5px;color:rgba(255,255,255,.85);margin-top:14px;line-height:1.7">見積もりだけのご相談でも大丈夫です。<br>無理に勧めることはしません。</p>
   </div>
 </section>
 
@@ -3213,7 +3258,7 @@ body{word-break:auto-phrase}
     <a href="#privacy-modal" onclick="document.getElementById('privacy-modal').style.display='flex';return false;">プライバシーポリシー</a>
     <a href="https://www.instagram.com/hitoshi_editor/" target="_blank" rel="noopener noreferrer">Instagram</a>
   </div>
-  <p>© 2025 Studio S / 吉岡ひとし</p>
+  <p>© <span id="copyrightYear">2026</span> Studio S / 吉岡ひとし</p>
 </footer>
 
 <!-- PRIVACY MODAL -->
@@ -4039,7 +4084,7 @@ document.getElementById('copyBtn').addEventListener('click',function(){
 <script>
 (function(){
   'use strict';
-  // 実績グループのアコーディオン（初期状態はすべて閉）
+  // 実績グループのアコーディオン（初期状態はすべて開き、posterが見える）
   document.querySelectorAll('.works-group-toggle').forEach(function(btn){
     btn.addEventListener('click', function(){
       var panelId = btn.getAttribute('aria-controls');
@@ -4150,5 +4195,6 @@ document.getElementById('copyBtn').addEventListener('click',function(){
 })();
 </script>
 
+<script>document.getElementById('copyrightYear').textContent=new Date().getFullYear();</script>
 </body>
 </html>
