@@ -2320,10 +2320,13 @@ body{word-break:auto-phrase}
 .site-header{background:#FFFFFF;backdrop-filter:none;-webkit-backdrop-filter:none}
 .header-cta{background:#FFFFFF;color:var(--navy);border:1.5px solid var(--border);box-shadow:none}
 .header-cta:hover{background:var(--sky-pale);color:var(--navy)}
-/* 1. hero contrast (actual hero bg is white→pale cyan): AA on light ground */
+/* 1. hero contrast: plain white ground (no gradient/circle to invert), AA text */
+.hero{background:#FFFFFF}
+.hero::before{opacity:.25}
+.hero h1{color:#102A3A}
 .hero-sub{color:#2F4E60}
 .hero-note{color:#3E5E70;font-size:12px}
-.hero h1 em{color:#075E78!important;background:linear-gradient(transparent 64%,#CDEEF7 64%);text-decoration:underline;text-decoration-color:var(--sky);text-decoration-thickness:3px;text-underline-offset:.16em;padding:0 2px}
+.hero h1 em{color:#075E78!important;background:none;text-decoration:underline;text-decoration-color:var(--sky);text-decoration-thickness:3px;text-underline-offset:.16em;padding:0 2px}
 /* 3. CTA hierarchy: hero secondary demoted */
 .hero .btn-secondary{background:transparent;border:1.5px solid #9ADCF2;box-shadow:none;color:var(--navy);width:auto;max-width:280px;padding:10px 20px}
 .hero .btn-secondary:hover{background:var(--sky-pale)}
