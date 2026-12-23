@@ -2188,10 +2188,10 @@ body{line-height:1.6}
    .keep は意味の塊を1単位にし、塊の途中で折れないようにする。
    word-break:auto-phrase で本文は文節単位で折る（対応ブラウザ）。 */
 .keep{display:inline-block}
-body{word-break:auto-phrase}
-.hero h1,.hero-sub,.sec-title,.sec-lead,.concept-line,.final-concept,
-.audience-pain,.method-desc,.profile-body p,.hero-note,.numbers-note,
-.dm-guide-text,.fit-text,.voice-quote{word-break:auto-phrase;text-wrap:pretty}
+/* 本文は文節改行を強制しない（iPhoneで右端が揃う不自然な字間になるため）。
+   折れてほしくない塊は .keep スパンで指定する */
+.hero h1,.sec-title,.concept-line,.final-concept{word-break:auto-phrase;text-wrap:balance}
+.profile-body p,.solo-proof span,#voice-section .voice-quote{text-align:left}
 .hero h1,.sec-title,.concept-line,.final-concept{text-wrap:balance}
 .hero-sub{max-width:560px;margin-left:auto;margin-right:auto}
 .profile-role{line-height:1.7}
@@ -2367,7 +2367,7 @@ body{word-break:auto-phrase}
 .work-video--vertical{width:min(52%,200px);max-height:356px}
 
 /* お客様の声: 文節改行で「。のあと2文字」等の孤立改行になるため、自然な改行を優先 */
-#voice-section .voice-quote{word-break:auto-phrase;line-break:strict;text-wrap:pretty}
+#voice-section .voice-quote{line-break:strict}
 
 /* ── PC最適化（1024px以上）: スマホ表示は不変 ── */
 @media(min-width:1024px){
@@ -2678,11 +2678,11 @@ body{word-break:auto-phrase}
       <div class="profile-body">
         <h3>吉岡 ひとし</h3>
         <p class="profile-role"><span class="keep">STUDIO S ／ 動画編集者</span><span class="keep">（岡山拠点・フリーランス）</span></p>
-        <p>リール・YouTube編集を中心に、累計300本以上を制作。講師・コーチの方の対談・解説動画を多く担当し、「その人の言い回しや空気感を残すこと」をいちばん大切にしています。それが Studio S の目指す形です。</p>
-        <p>Threads / Instagram（@hitoshi_editor）では、編集の判断基準を日々発信中。どんな考えで編集しているかは、投稿がそのまま自己紹介です。</p>
+        <p><span class="keep">リール・YouTube編集を中心に、</span><span class="keep">累計300本以上を制作。</span><span class="keep">講師・コーチの方の</span><span class="keep">対談・解説動画を多く担当し、</span><span class="keep">「その人の言い回しや</span><span class="keep">空気感を残すこと」を</span><span class="keep">いちばん大切にしています。</span><span class="keep">それが Studio S の</span><span class="keep">目指す形です。</span></p>
+        <p><span class="keep">Threads / Instagram</span><span class="keep">（@hitoshi_editor）では、</span><span class="keep">編集の判断基準を日々発信中。</span><span class="keep">どんな考えで編集しているかは、</span><span class="keep">投稿がそのまま自己紹介です。</span></p>
         <div class="solo-proof">
           <strong>あなたらしさは、作るものじゃなくて、すでにあるもの。</strong>
-          <span>編集は、それを見つけて届く形にする手伝いだと思っています。だから噛んだところも全部は切りません。その人らしい言い回しや、笑いながら言い直すところが残るほうが、人柄は伝わるからです。判断基準は、上手さより人柄が伝わるかどうか。それだけです。</span>
+          <span><span class="keep">編集は、</span><span class="keep">それを見つけて届く形にする</span><span class="keep">手伝いだと思っています。</span><span class="keep">だから噛んだところも</span><span class="keep">全部は切りません。</span><span class="keep">その人らしい言い回しや、</span><span class="keep">笑いながら言い直すところが</span><span class="keep">残るほうが、</span><span class="keep">人柄は伝わるからです。</span><span class="keep">判断基準は、</span><span class="keep">上手さより人柄が</span><span class="keep">伝わるかどうか。</span><span class="keep">それだけです。</span></span>
         </div>
         <div class="profile-tags"><span>対談・講座・解説動画</span><span>トークリール</span><span>台本・構成サポート</span><span>サムネイル制作</span></div>
       </div>
@@ -2701,67 +2701,67 @@ body{word-break:auto-phrase}
           <span class="voice-card-name">集客広告をご依頼の方</span>
           <span class="voice-card-type">広告用ショート動画</span>
         </div>
-        <p class="voice-quote">「ひとしさんのお力をお借りし、集客に繋がり、想定よりもたくさんのサミット参加の申し込みを頂きました」</p>
-        <p class="voice-quote">「また次回、集客広告を作成する際は、お力を貸していただけるととても嬉しいです」</p>
+        <p class="voice-quote"><span class="keep">「ひとしさんの</span><span class="keep">お力をお借りし、</span><span class="keep">集客に繋がり、</span><span class="keep">想定よりもたくさんの</span><span class="keep">サミット参加の申し込みを</span><span class="keep">頂きました」</span></p>
+        <p class="voice-quote"><span class="keep">「また次回、</span><span class="keep">集客広告を作成する際は、</span><span class="keep">お力を貸していただけると</span><span class="keep">とても嬉しいです」</span></p>
       </div>
       <div class="voice-card voice-card--wide">
         <div class="voice-card-head">
           <span class="voice-card-name">ダイエット講座主宰 N.S様</span>
           <span class="voice-card-type">インタビュー動画・デザイン</span>
         </div>
-        <p class="voice-quote">「編集のことは全くの無知で、インタビュー動画の録画も初めて。素材の使いにくさもあったかと思うのですが、流石のプロの技術で編集していただき、対談してくださったお客様も『見応えがあるものになったね！』と驚きました」</p>
-        <p class="voice-quote">「何で私の好み知ってるのー？ってくらいバッチリです」</p>
-        <p class="voice-quote">「また編集お願いする事があれば、ひとしさん！の一択なので、今後ともよろしくお願い致します」</p>
+        <p class="voice-quote"><span class="keep">「編集のことは</span><span class="keep">全くの無知で、</span><span class="keep">インタビュー動画の録画も</span><span class="keep">初めて。</span><span class="keep">素材の使いにくさも</span><span class="keep">あったかと思うのですが、</span><span class="keep">流石のプロの技術で</span><span class="keep">編集していただき、</span><span class="keep">対談してくださったお客様も</span><span class="keep">『見応えがあるものに</span><span class="keep">なったね！』と</span><span class="keep">驚きました」</span></p>
+        <p class="voice-quote"><span class="keep">「何で私の好み</span><span class="keep">知ってるのー？ってくらい</span><span class="keep">バッチリです」</span></p>
+        <p class="voice-quote"><span class="keep">「また編集お願いする事が</span><span class="keep">あれば、</span><span class="keep">ひとしさん！の一択なので、</span><span class="keep">今後ともよろしく</span><span class="keep">お願い致します」</span></p>
       </div>
       <div class="voice-card">
         <div class="voice-card-head">
           <span class="voice-card-name">講座運営 H様</span>
           <span class="voice-card-type">複数本の編集・サムネイル</span>
         </div>
-        <p class="voice-quote">「お忙しい中、お急ぎでの編集ありがとうございます。動画、確認させていただきました！どの動画もいい感じに編集していただき、本当にありがとうございます」</p>
+        <p class="voice-quote"><span class="keep">「お忙しい中、</span><span class="keep">お急ぎでの編集</span><span class="keep">ありがとうございます。</span><span class="keep">動画、確認させて</span><span class="keep">いただきました！</span><span class="keep">どの動画もいい感じに</span><span class="keep">編集していただき、</span><span class="keep">本当にありがとうございます」</span></p>
       </div>
       <div class="voice-card">
         <div class="voice-card-head">
           <span class="voice-card-name">リール動画をご依頼 K.K様</span>
           <span class="voice-card-type">リール動画</span>
         </div>
-        <p class="voice-quote">「早速の対応ありがとうございます。もう、最高すぎます」</p>
+        <p class="voice-quote"><span class="keep">「早速の対応</span><span class="keep">ありがとうございます。</span><span class="keep">もう、最高すぎます」</span></p>
       </div>
       <div class="voice-card">
         <div class="voice-card-head">
           <span class="voice-card-name">起業塾運営 S.K様</span>
           <span class="voice-card-type">ご紹介</span>
         </div>
-        <p class="voice-quote">「先日のHさんの動画編集ありがとうございました。とても喜ばれていました！！大事な受講生を信頼できるひとしさんにお繋ぎさせていただけて私も嬉しいです！」</p>
+        <p class="voice-quote"><span class="keep">「先日のHさんの</span><span class="keep">動画編集ありがとうございました。</span><span class="keep">とても喜ばれていました！！</span><span class="keep">大事な受講生を</span><span class="keep">信頼できるひとしさんに</span><span class="keep">お繋ぎさせていただけて</span><span class="keep">私も嬉しいです！」</span></p>
       </div>
       <div class="voice-card voice-card--wide">
         <div class="voice-card-head">
           <span class="voice-card-name">Instagramリールをご依頼 K.O様</span>
           <span class="voice-card-type">YouTube動画</span>
         </div>
-        <p class="voice-quote">「納品いただいた動画が40万再生を超えました。ここからフォロワーも3000近く増えており、まだまだ勢いよく伸びていきそうです」</p>
-        <p class="voice-quote">「吉岡さんの技術が、他者と差別化し、付加価値を大きく上げる要素だと考えています」</p>
+        <p class="voice-quote"><span class="keep">「納品いただいた動画が</span><span class="keep">40万再生を超えました。</span><span class="keep">ここからフォロワーも</span><span class="keep">3000近く増えており、</span><span class="keep">まだまだ勢いよく</span><span class="keep">伸びていきそうです」</span></p>
+        <p class="voice-quote"><span class="keep">「吉岡さんの技術が、</span><span class="keep">他者と差別化し、</span><span class="keep">付加価値を大きく上げる</span><span class="keep">要素だと考えています」</span></p>
       </div>
       <div class="voice-card">
         <div class="voice-card-head">
           <span class="voice-card-name">動画編集をご依頼 T.K様</span>
           <span class="voice-card-type">リール・広告動画</span>
         </div>
-        <p class="voice-quote">「タイトな期日で素晴らしい動画を作成してくださりありがとうございました。今後も、リールやメタ広告など依頼をさせていただけると、大変ありがたいです」</p>
+        <p class="voice-quote"><span class="keep">「タイトな期日で</span><span class="keep">素晴らしい動画を</span><span class="keep">作成してくださり</span><span class="keep">ありがとうございました。</span><span class="keep">今後も、リールや</span><span class="keep">メタ広告など依頼を</span><span class="keep">させていただけると、</span><span class="keep">大変ありがたいです」</span></p>
       </div>
       <div class="voice-card">
         <div class="voice-card-head">
           <span class="voice-card-name">動画編集をご依頼 K.N様</span>
           <span class="voice-card-type">動画編集</span>
         </div>
-        <p class="voice-quote">「ありがたいことに反応めちゃくちゃ良かったです。とっても助かってます。引き続き宜しくお願いいたします」</p>
+        <p class="voice-quote"><span class="keep">「ありがたいことに</span><span class="keep">反応めちゃくちゃ</span><span class="keep">良かったです。</span><span class="keep">とっても助かってます。</span><span class="keep">引き続き宜しく</span><span class="keep">お願いいたします」</span></p>
       </div>
       <div class="voice-card">
         <div class="voice-card-head">
           <span class="voice-card-name">動画編集をご依頼 M.S様</span>
           <span class="voice-card-type">動画編集・デザイン</span>
         </div>
-        <p class="voice-quote">「動画確認しました！すごーーーい。さすが、プロの編集は違いますね。HPからFV画像を取ってきてくださったり、背景画像も斜めに作り込んでくださって、ありがとうございました」</p>
+        <p class="voice-quote"><span class="keep">「動画確認しました！</span><span class="keep">すごーーーい。</span><span class="keep">さすが、プロの編集は</span><span class="keep">違いますね。</span><span class="keep">HPからFV画像を</span><span class="keep">取ってきてくださったり、</span><span class="keep">背景画像も斜めに</span><span class="keep">作り込んでくださって、</span><span class="keep">ありがとうございました」</span></p>
       </div>
     </div>
   </div>
