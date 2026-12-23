@@ -4242,6 +4242,50 @@ document.getElementById('copyBtn').addEventListener('click',function(){
 })();
 </script>
 
+<script>
+(function(){
+  'use strict';
+  // 本文の改行を語・文節の境目に寄せる（語の途中割れと字間伸ばし防止）
+  if(!window.Intl || !Intl.Segmenter) return;
+  var seg = new Intl.Segmenter('ja', {granularity:'word'});
+  var targets = document.querySelectorAll(
+    '.sec-lead,.audience-pain,.method-desc,.work-desc,.plan-desc-text,' +
+    '.price-rule-box p,.scope-card p,.fit-text,.flow-desc,.faq-a,.hero-note,' +
+    '.sim-clean-copy-note,.availability-box,.dm-guide-text'
+  );
+  function chunkText(text){
+    var groups = [], cur = '';
+    seg.segment(text).forEach(function(part){
+      cur += part.segment;
+      if(cur.length >= 6 || /[。、！？]$/.test(cur)){ groups.push(cur); cur = ''; }
+    });
+    if(cur){
+      if(groups.length && cur.length <= 3) groups[groups.length-1] += cur;
+      else groups.push(cur);
+    }
+    return groups;
+  }
+  function process(node){
+    Array.prototype.slice.call(node.childNodes).forEach(function(child){
+      if(child.nodeType === 3){
+        var text = child.textContent;
+        if(!text.trim() || text.trim().length < 8) return;
+        var frag = document.createDocumentFragment();
+        chunkText(text).forEach(function(g){
+          var span = document.createElement('span');
+          span.className = 'keep';
+          span.textContent = g;
+          frag.appendChild(span);
+        });
+        node.replaceChild(frag, child);
+      } else if(child.nodeType === 1 && !child.classList.contains('keep') && child.tagName !== 'BR'){
+        process(child);
+      }
+    });
+  }
+  targets.forEach(process);
+})();
+</script>
 <script>document.getElementById('copyrightYear').textContent=new Date().getFullYear();</script>
 </body>
 </html>
