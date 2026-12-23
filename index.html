@@ -2366,12 +2366,15 @@ body{word-break:auto-phrase}
 /* works: smaller vertical (reel) players; fullscreen via native controls */
 .work-video--vertical{width:min(52%,200px);max-height:356px}
 
+/* お客様の声: 文節改行で「。のあと2文字」等の孤立改行になるため、自然な改行を優先 */
+#voice-section .voice-quote{word-break:normal;line-break:strict;text-wrap:pretty}
+
 /* ── PC最適化（1024px以上）: スマホ表示は不変 ── */
 @media(min-width:1024px){
   .wrap{max-width:1120px;padding:0 32px}
   .site-header-inner{max-width:1120px;height:64px;padding:0 32px}
   .nav-toggle{display:none}
-  .site-nav,.site-nav[hidden]{display:block;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:none;border:none;box-shadow:none}
+  .site-nav,.site-nav[hidden]{display:block;position:absolute;top:50%;left:50%;right:auto;transform:translate(-50%,-50%);background:none;border:none;box-shadow:none}
   .site-nav-inner{display:flex;gap:2px;max-width:none;padding:0;overflow:visible}
   .site-nav a{padding:8px 11px;font-size:13.5px;border-bottom:none;white-space:nowrap}
   .site-nav a::after{display:none}
@@ -2395,7 +2398,7 @@ body{word-break:auto-phrase}
   .works-group .works-grid{gap:20px}
   .profile-card{grid-template-columns:220px 1fr;gap:32px;padding:32px}
   /* お客様の声は縦並びのまま、読みやすい幅に絞る */
-  .voice-grid{max-width:840px;margin:0 auto;gap:16px}
+  .voice-grid{grid-template-columns:1fr;max-width:840px;margin:0 auto;gap:16px}
   .voice-card{padding:24px 28px}
   .voice-quote{font-size:14.5px;line-height:1.95}
   .faq-list{max-width:880px;margin:0 auto}
